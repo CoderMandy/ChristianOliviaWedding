@@ -1,0 +1,493 @@
+/* -------WEBSITE CSS STYLES-----------
+WEBSITE CSS STYLES
+Created on 15/11/2025
+Last Updated on 20/11/2025
+By Fei Mien Lee 
+/* -------------------------------------
+    1. Imports
+    2. Variables
+    3. General Rules - for across all devices
+    4. Mobile Rules - for mobile devices
+    5. Tablet Rules - for tablet devices
+    6. Desktop Rules - for desktop devices
+------------------------------------- */
+
+/* -- 1. Imports--  */
+@import url("reset.css");
+
+/* 2. Variables */
+/* 2.1 Color Variables*/
+:root {
+  /* Neutrals */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-dark: #333333;
+  --color-soft-grey: #666666;
+  --color-light-grey: #f7f4f1;
+
+  /* Elegant Wedding Palette */
+  --color-gold: #b8a27f;
+  --color-champagne: #f5efe7; /* warm light background */
+  --color-blush: #e8d9cf;
+
+  /* Backgrounds */
+  --background-main: var(--color-white);
+  --background-alt: var(--color-light-grey);
+  --background-alt2: var(--color-blush);
+  --background-hero-overlay: rgba(0, 0, 0, 0.35);
+
+  /* Text Colors */
+  --text-primary: var(--color-dark);
+  --text-secondary: var(--color-soft-grey);
+  --text-light: #ffffff;
+  --text-accent: var(--color-gold);
+
+  /* Borders & Subtle Lines */
+  --border-color: #e5ded7;
+
+  /* Buttons & Highlights */
+  --btn-primary-bg: var(--color-gold);
+  --btn-primary-text: var(--color-white);
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: var(--color-gold);
+  --btn-hover: var(--color-black);
+
+/* 2.2 Font Variables */
+  --font-header: "Playfair Display", Garamond, Georgia, serif;
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+
+  /* Weight presets */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Line Heights */
+  --lh-tight: 1.1;
+  --lh-normal: 1.5;
+  --lh-wider: 1.7;
+}
+
+/* -- 3. General Rules - for across all devices -- */
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background-color: var(--color-champagne);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-header);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-wider);
+}
+h1 {
+  font-size: 2.2em;
+}
+h2 {
+  font-size: 1.8em;
+}
+h3 {
+  font-size: 1.6em;
+}
+
+/* 4. Mobile Rules - for mobile devices */
+/* Website Logo */
+.siteLogo {
+  width: 15em;
+  height: auto;
+}
+
+/* Navigation Styling */
+/* Main Navigation Link Styles */
+.navLink {
+  font-family: var(--font-body);
+  font-weight: var(--fw-medium);
+  font-size: 0.9em;
+  text-decoration: none;
+  color: var(--text-primary);
+  padding: 0.6em 0.8em;
+  border-radius: 2em;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+/* Default Nav Link */
+.navLink:hover {
+  background-color: var(--color-gold);
+  color: var(--text-light);
+}
+
+/* Homepage styling */
+/* Hero Section */
+.homeHeroSection,
+.storyHero {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+.heroWrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 1.2em;
+  overflow: hidden;
+}
+.heroImage,
+.ourStoryImage {
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  max-height: 75vh;
+}
+.heroContent,
+.heroStoryContent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  color: var(--text-light);
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.4),
+    rgba(0, 0, 0, 0.45));
+}
+.heroTagline {
+  font-family: var(--font-body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 1em;
+  margin-bottom: 0.75rem;
+  color: var(--text-light);
+}
+.heroContent h1,
+.heroStoryContent h1 {
+  font-family: var(--font-header);
+  line-height: var(--lh-tight);
+  margin-bottom: 0.75rem;
+}
+.heroSubText {
+  font-size: 0.95em;
+  margin: 1em 0;
+  line-height: 1.2em;
+}
+.heroButtons {
+  padding: 0.6rem 1.6rem;
+  border-radius: 5em;
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  font-size: 0.7em;
+}
+.heroButton {
+  background-color: var(--btn-primary-bg);
+  color: var(--text-light);
+}
+.infoButton {
+  background-color: var(--btn-primary-bg);
+  color: var(--text-light);
+  border: none;
+  cursor: default;
+  pointer-events: none;
+  font-size: 0.8em;
+}
+.heroButton:hover,
+.sectionLink:hover {
+  background-color: var(--btn-primary-text);
+  color: var(--btn-secondary-text);
+}
+.heroLink {
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+.heroLink:hover {
+  color: var(--btn-secondary-text);
+}
+
+/* Homepage: Featured Cards Section */
+.sectionCards {
+  margin-top: 3rem;
+}
+.cardElegant {
+  background-color: var(--background-alt2);
+  border-radius: 1.2rem;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.cardLabel {
+  color: var(--color-dark);
+  margin-top: 1em;
+  font-size: 1em ;
+  letter-spacing: 0.16em;
+}
+.cardBody {
+  padding: 1.2rem;
+}
+.cardTitle {
+  font-family: var(--font-header);
+  font-size: 1.4em;
+  margin-bottom: 0.6rem;
+  color: var(--text-primary);
+}
+.cardText {
+  font-size: 1em;
+  line-height: var(--lh-wider);
+  color: var(--text-secondary);
+}
+.cardText strong {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.detailsText {
+  font-weight: 600;
+}
+
+/* Card Button Style Links */
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1em;
+  border-radius: 1em;
+  border: 1.5px solid var(--color-gold);
+  background-color: var(--color-white);
+  color: var(--color-gold);
+  font-size: 0.85em;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.cardLink:hover {
+  background-color: var(--btn-primary-bg);
+  color: var(--text-light);
+  transform: translate(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Homepage: Quote Section */
+.quoteText {
+  font-family: var(--font-header);
+  font-style: italic;
+  font-size: 1.1em;
+  max-width: 40rem;
+  color: var(--text-primary);
+  line-height: var(--lh-wider);
+}
+.quoteSignature {
+  font-size: 0.95em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: var(--lh-wider);
+}
+.sectionLink {
+  color: var(--color-gold);
+}
+
+/* Details Page */
+.detailsImage {
+  width: 100%;
+  height: 95vh;
+  object-fit: cover;
+  display: block;
+}
+
+/* Contact Page */
+.formLabel {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: var(--fw-medium);
+  font-size: 0.95em;
+  color: var(--text-primary);
+}
+.formInput {
+  border-radius: 0.9em;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1rem;
+  background-color: var(--background-main);
+  color: var(--text-primary);
+  box-shadow: none;
+  margin-bottom: 1rem;
+}
+.formInput:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 0.18rem rgba(184, 162, 127, 0.35);
+  outline: none;
+}
+textarea.formInput {
+  min-height: 160px;
+  resize: vertical;
+}
+
+/* Footer */
+.siteFooter {
+  background-color: var(--background-alt2);
+  border-top: 2px solid var(--border-color);
+  padding: 2rem 1rem;
+  border-radius: 1.5rem;
+  margin-top: 4rem;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+}
+.siteFooter p {
+  font-family: var(--font-body);
+  font-size: 0.9em;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.footerDivider {
+  margin: 0 0.3rem;
+  color: var(--color-gold);
+}
+
+/* Wedding Form Styling */
+.weddingInput {
+  background-color: var(--color-white);
+  border: 1px solid #d4c8b8;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-dark);
+}
+
+.weddingInput:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 0.15rem rgba(184, 162, 127, 0.25);
+}
+
+.weddingCheckbox {
+  transform: scale(1.2);
+  accent-color: var(--color-gold);
+  margin-right: 0.4rem;
+}
+
+.rsvpForm label {
+  margin-bottom: 0.8rem;
+}
+
+.rsvpForm p {
+  margin-bottom: 1.2rem;
+}
+
+/* Django field error messages */
+.errorlist {
+  color: #b80f0a;
+  font-weight: bold;
+  margin-bottom: 0.8rem;
+  list-style: none;
+  padding: 0;
+}
+.errorlist li {
+  margin-bottom: 0.3rem;
+}
+
+/* -- 5. Tablet Rules - for tablet devices -- */
+@media screen and (min-width: 48em) { /* When the browser is at least 768px and above */
+  .siteLogo {
+  width: 17em;
+  height: auto;
+  }
+
+  /* Navigation */
+  .navLink {
+    font-size: 1.05em;
+    padding: 0.7em 1.2em;
+  }
+
+  /* Hero Titles */
+  h1 {
+    font-size: 3em;
+  }
+  .heroSubText {
+    font-size: 1.2em;
+  }
+
+  /* Card Titles & Text */
+  .cardTitle {
+    font-size: 1.3em;
+  }
+  .cardText {
+    font-size: 1.05em;
+  }
+
+  /* Details Page */
+  .detailsImage {
+  height: 55vh;
+  }
+
+  /* Contact Page */
+  .contactPage.cardLink {
+    font-size: 0.65em;
+  }
+}
+
+/* -- 6. Desktop Rules - for desktop devices -- */
+@media screen and (min-width: 64em) { /* When the browser is at least 1024px and above */
+  /* Navigation */
+  .navLink {
+    font-size: 1.3em;
+    padding: 0.75em 1.5em;
+  }
+
+  /* Hero Section */
+  h1 {
+    font-size: 3.5em;
+  }
+  .heroTagline {
+    font-size: 1.2em;
+    letter-spacing: 0.25em;
+  }
+  .heroSubText {
+    font-size: 1.4em;
+  }
+
+  /* Cards */
+  .cardBody {
+    padding: 1.6rem;
+  }
+  .cardTitle {
+    font-size: 1.8em;
+  }
+  .cardText {
+    font-size: 1.1em;
+  }
+
+  /* Details Page */
+  .detailsImage {
+  height: 85vh;
+  }
+  .infoButton {
+  font-size: 1.4em;
+  }
+  
+  /* Contact Page */
+  .contactPage.cardLink {
+    font-size: 0.85em;
+  }
+  /* Quote Section */
+  .quoteText {
+    font-size: 1.25em;
+  }
+}
+
+/*---------- END ---------- */

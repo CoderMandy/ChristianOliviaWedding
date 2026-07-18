@@ -1,0 +1,61 @@
+{% extends "./base.html" %}
+{% load static %}
+
+{% block head %}
+<title>Christian &amp; Olivia &#10084; Confirm RSVP Deletion</title>
+{% endblock %}
+
+{% block content %}
+<!-- Delete Confirmation Hero Section -->
+<section class="storyHero text-center mb-5">
+  <div class="heroWrapper">
+    <!-- Hero Image -->
+    <img class="ourStoryImage" src="{% static 'wedding_event/img/rsvp.jpg' %}" alt="Christian &amp; Olivia's Proposal Shot">
+
+    <!-- Hero Text Overlay -->
+    <div class="heroStoryContent text-center">
+      <p class="heroTagline text-uppercase">RSVP</p>
+      <h1 class="mb-3">Confirm Deletion</h1>
+      <p class="heroSubText">Are you sure you want to remove this RSVP from the guest list?</p>
+    </div>
+  </div>
+</section>
+
+<!-- Delete Confirmation Card -->
+<section class="storySection mb-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7">
+        <div class="card cardElegant h-100">
+          <div class="cardBody">
+
+            <!-- Greeting using guest's first name as "username" -->
+            <p class="text-muted mb-4" style="font-size: 1.1rem;"> Hello, {{ username }} 💌</p>
+
+            <p class="cardLabel text-uppercase mb-3">Guest RSVP</p>
+            <h2 class="cardTitle mb-3">You're about to delete:</h2>
+
+            <!-- Guest Info Summary -->
+            <div class="mb-4">
+              <p class="cardText mb-1"><strong>Name: </strong>{{ guest.first_name }} {{ guest.last_name }}</p>
+              <p class="cardText mb-1"><strong>Email: </strong>{{ guest.email }}</p>
+              <p class="cardText mb-1"><strong>Attending: </strong>{% if guest.is_attending %}Yes{% else %}No{% endif %}</p>
+              <p class="cardText mb-1"><strong>Number of Guests: </strong>{{ guest.number_of_guests }}</p>
+            </div>
+
+            <p class="cardText mb-4"><strong>⚠️Please Note:</strong> This action cannot be undone. Once deleted, this RSVP will be permanently removed from the guest list.</p>
+
+            <!-- Delete confirmation form -->
+            <form method="post">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-danger me-2">Yes, Delete this RSVP</button>
+              <a href="{% url 'guest_list' %}" class="btn btn-sm btn-outline heroButton">Cancel &amp; Go Back</a>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

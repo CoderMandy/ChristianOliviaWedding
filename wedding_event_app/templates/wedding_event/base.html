@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Celebrate with Christian & Olivia on Saturday, November 29th, 2025 in Winnipeg, Manitoba. Ceremony, reception, and all the details you need.">
+  <meta name="keywords" content="">
+  <meta name="author" content="Mandy Lee">
+  <link rel="shortcut icon" href="{% static 'wedding_event/img/favicon.png' %}" type="image/x-icon">
+  <!-- External Libraries -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/be28e5012a.js" crossorigin="anonymous"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <!-- Website main style -->
+  <link rel="stylesheet" href="{% static 'wedding_event/css/style.css' %}">
+  {% block head %}
+  {% endblock %}
+</head>
+
+<body>
+  <!-- Navigation -->
+  <header class="container-fluid text-center py-2">
+    <!-- Logo centered on top nav -->
+    <a href="{% url 'home' %}"><img class="siteLogo" src="{% static 'wedding_event/img/christian_olivia.png' %}" alt="Christian &amp; Olivia Wedding Logo"></a>
+
+    <!-- Nav menu centered below the logo -->
+    <nav class="my-2">
+      <ul class="nav justify-content-center gap-3 flex-row">
+        <li><a class="nav-item navLink" href="{% url 'home' %}">Home</a></li>
+        <li><a class="nav-item navLink" href="{% url 'ourstory' %}">Our Story</a></li>
+        <li><a class="nav-item navLink" href="{% url 'details' %}">Wedding Details</a></li>
+        <li><a class="nav-item navLink" href="{% url 'contact' %}">Get In Touch</a></li>
+        <li><a class="nav-item navLink" href="{% url 'guest_list' %}">RSVP &amp; Guests</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Content -->
+  <main class="container my-4">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+<footer class="siteFooter text-center py-4 mt-5">
+  <p class="mb-0">
+    &copy; {% now "Y" %} Christian &amp; Olivia's Wedding 
+    <span class="footerDivider">&bull;</span>
+    Crafted with love by Mandy Lee &#10087;
+  </p>
+</footer>
+
+</body>
+</html>

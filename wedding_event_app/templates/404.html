@@ -1,0 +1,23 @@
+{% extends "./wedding_event/base.html" %}
+{% load static %}
+
+{% block head %}
+<title>Christian &amp; Olivia &#10084; Page Not Found</title>
+{% endblock %}
+
+{% block content %}
+<section class="storyHero text-center mb-5">
+  <div class="heroWrapper">
+    <img class="ourStoryImage" src="{% static 'wedding_event/img/404.jpg' %}" alt="Christian &amp; Olivia's Proposal Shot">
+
+    <div class="heroStoryContent text-center">
+      <p class="heroTagline text-uppercase">404 | Page Not Found</p>
+      <h1 class="mb-3">This Page Got Lost Before the Ceremony</h1>
+      <p class="heroSubText">We couldn't find what you're looking for. But you're always welcome at our wedding site.</p>
+
+      <a href="{% url 'home' %}" class="btn heroButton mt-3">Return Home</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

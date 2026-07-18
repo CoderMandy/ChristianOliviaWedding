@@ -1,0 +1,96 @@
+{% extends "./base.html" %}
+{% load static %}
+
+{% block head %}
+<title>Christian &amp; Olivia &#10084; Wedding Details</title>
+{% endblock %}
+
+{% block content %}
+<section class="storyHero text-center mb-5">
+  <div class="heroWrapper">
+    <!-- Hero Image -->
+    <img class="ourStoryImage" src="{% static 'wedding_event/img/hero_details.jpg' %}" alt="Christian &amp; Olivia walking in a park">
+
+    <!-- Hero Text Overlay -->
+    <div class="heroStoryContent text-center">
+      <p class="heroTagline text-uppercase">Wedding Details</p>
+      <h1 class="mb-3">Ceremony &amp; Reception</h1>
+        <div class="heroButtons">
+          <p class="btn btn-outline infoButton">Saturday, November 29th 2025</p>
+        </div>
+      <p class="heroSubText">We're so excited to celebrate with you!<br>Below are the key details for the big day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Ceremony & Reception Cards -->
+<section class="sectionCards mb-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Ceremony -->
+      <div class="col-md-6">
+        <div class="card cardElegant h-100">
+          <img class="detailsImage" src="{% static 'wedding_event/img/manitoba_club.jpg' %}" alt="Image of Manitoba Club Ceremony Room">
+          <div class="cardBody">
+            <p class="cardLabel text-uppercase mb-2">Ceremony</p>
+            <h2 class="cardTitle mb-3">{{ ceremony_details.venue }}</h2>
+            <p class="cardText mb-1"><span class="detailsText">Date&colon;</span> {{ ceremony_details.date }}</p>
+            <p class="cardText mb-1"><span class="detailsText">Time&colon;</span> {{ ceremony_details.time }}</p>
+            <p class="cardText mb-2"><span class="detailsText">Location&colon;</span> {{ ceremony_details.location }}</p>
+            <p class="cardText mb-0"><span class="detailsText">Kindly note&colon;</span>Please arrive a little early to find your seat and settle in before the ceremony begins.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reception -->
+      <div class="col-md-6">
+        <div class="card cardElegant h-100">
+          <img class="detailsImage" src="{% static 'wedding_event/img/fort_garry.jpg' %}" alt="Indoor image of the Fort Garry Ballroom">
+          <div class="cardBody">
+            <p class="cardLabel text-uppercase mb-2">Reception</p>
+            <h2 class="cardTitle mb-3">{{ reception_details.venue }}</h2>
+            <p class="cardText mb-1"><span class="detailsText">Cocktail Hour&colon;</span> {{ reception_details.cocktail_time }}</p>
+            <p class="cardText mb-1"><span class="detailsText">Dinner&colon;</span> {{ reception_details.dinner_time }}</p>
+            <p class="cardText mb-2"><span class="detailsText">Location&colon;</span> {{ reception_details.location }}</p>
+            <p class="cardText mb-0"><span class="detailsText">Extending our invite&colon;</span> Join us for an evening of dinner, speeches, and dancing as we celebrate together.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wedding Day Timeline -->
+<section class="sectionCards text-center mb-5">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-8">
+        <div class="card cardElegant h-100">
+          <img src="{% static 'wedding_event/img/wedding_timeline.jpg' %}" alt="Image of bridal and groom shoes with rings">
+            <div class="cardBody text-start">
+              <p class="cardLabel text-uppercase mb-2">A Glimpse of the Day</p>
+              <h2 class="cardTitle mb-3">Wedding Day Timeline</h2>
+              <p class="cardText mb-3">Here's an overview of how the day will unfold so you know what to expect.</p>
+              <ul class="list-unstyled">
+                {% for item in timeline %}
+                <li class="cardText mb-2">
+                  <span class="detailsText">{{ item.time }}</span> &mdash; {{ item.event }}
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="story-section text-center">
+  <div class="d-flex justify-content-center gap-3">
+    <a href="{% url 'home' %}" class="btn btn-outline heroButton">Back to Home</a>
+    <a href="{% url 'contact' %}" class="btn sectionLink text-decoration-none">Contact Christian &amp; Olivia</a>
+  </div>
+</section>
+{% endblock %}

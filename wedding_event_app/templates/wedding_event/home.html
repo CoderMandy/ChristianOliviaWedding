@@ -1,0 +1,76 @@
+{% extends "./base.html" %}
+{% load static %}
+
+{% block head %}
+<title>Christian &amp; Olivia &#10084; We're Getting Married!</title>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<section class="homeHeroSection">
+  <div class="heroWrapper">
+    <!-- Hero Image -->
+    <img class="heroImage" src="{% static 'wedding_event/img/hero_home.jpg' %}" alt="Christian &amp; Olivia's Engagement Shot">
+    
+    <!-- Hero Text Overlay -->
+    <div class="heroContent text-center">
+      <p class="heroTagline">We're Getting Married!</p>
+      <h1>Christian &amp; Olivia</h1>
+      <p class="heroSubText">Saturday, November 29th, 2025 &bull; Fort Garry Hotel, Winnipeg, Manitoba</p>
+
+      <!-- Hero Buttons -->
+      <div class="heroButtons">
+        <a href="{% url 'ourstory' %}" class="btn btn-outline heroButton">Our Story</a>
+        <a href="{% url 'contact' %}" class="btn text-decoration-none heroLink">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Content -->
+<section class="sectionCards py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Our Story Intro -->
+      <div class="col-md-6">
+        <div class="card cardElegant h-100">
+          <div class="cardBody">
+            <img class="heroImage" src="{% static 'wedding_event/img/how_it_began.jpg' %}" alt="Christian &amp; Olivia having coffee together">
+            <p class="cardLabel text-uppercase mb-2">Our Story</p>
+            <h3 class="cardTitle mb-3">How It All Began</h3>
+            <p class="cardText mb-4">From a chance meeting in a cute local café in April 2020 on a crisp Sunday morning to countless shared coffees and quiet walks, our story has been filled with little moments that led us here — to forever.</p>
+            <a href="{% url 'ourstory' %}" class="cardLink">Read Our Story</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wedding Info Intro -->
+      <div class="col-md-6">
+        <div class="card cardElegant h-100">
+          <div class="cardBody">
+            <img class="heroImage" src="{% static 'wedding_event/img/fort_garry3.jpg' %}" alt="Interior view of the Fort Garry Hotel">
+            <p class="cardLabel text-uppercase mb-2">Wedding Details</p>
+            <h3 class="cardTitle mb-3">Ceremony &amp; Reception</h3>
+            <p class="cardText mb-2"><span class="detailsText">Ceremony</span>&colon; 3&colon;00 PM &middot; Manitoba Club</p>
+            <p class="cardText mb-4"><span class="detailsText">Reception</span>&colon; 5&colon;30 PM &middot; The Fort Garry Hotel&colon; Grand Ballroom</p>
+            <a href="{% url 'details' %}" class="cardLink">Wedding Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Quote Section-->
+<section class="quoteSection py-5">
+  <div class="mx-auto px-3 d-flex flex-column align-items-center text-center">
+    <p class="quoteText">&#10077;Your presence is one of the greatest gifts we could ask for<br>We are deeply grateful to celebrate this special day with you.&#10078;</p>
+    <p class="quoteSignature mt-3">
+      With love &#10084;<br>
+      Christian &amp; Olivia
+    </p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "./base.html" %}
+{% load static %}
+
+{% block head %}
+<title>Christian &amp; Olivia &#10084; Guest List</title>
+{% endblock %}
+
+{% block content %}
+<!-- RSVP / Guest List Hero Section -->
+<section class="storyHero text-center mb-5">
+  <div class="heroWrapper">
+    <!-- Hero Image -->
+    <img class="ourStoryImage" src="{% static 'wedding_event/img/rsvp.jpg' %}" alt="Christian &amp; Olivia's Proposal Shot">
+
+    <!-- Hero Text Overlay -->
+    <div class="heroStoryContent text-center">
+      <p class="heroTagline text-uppercase">RSVP</p>
+      <h1 class="mb-3">Guest List &amp; Responses</h1>
+      <p class="heroSubText">Thank you for being part of our special day. View who was RSVP&#8217;d below or add your response</p>
+      <!-- Link to RSVP form -->
+      <a href="{% url 'guest_create' %}" class="btn btn-outline heroButton">Send Your RSVP</a>
+    </div>
+  </div>
+</section>
+
+<!-- Guest List & Pop-up Message Section -->
+<section class="sectionCards mb-5">
+  <div class="container">
+
+    <!-- Pop-up Message -->
+    {% if messages %}
+      <div class="row mb-3">
+        <div class="col-md-8 offset-md-2">
+          {% for message in messages %}
+            <div class="alert alert-success mb-2 text-center"> {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Guest List Table Card -->
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <div class="card cardElegant h-100">
+          <div class="cardBody">
+            <!-- Card Intro Text -->
+            <p class="cardLabel fs-5 text-uppercase text-center mb-3">Guest List</p>
+            <p class="cardText mb-3">Here's a glimpse of the wonderful people joining us in celebrating this day.</p>
+            <p class="cardText">Your response will help us prepare for the celebration. Please let us know your attendance details by submitting the RSVP form.</p>
+
+            <!-- Secondary RSVP Button -->
+            <div class="text-center">
+              <a href="{% url 'guest_create' %}" class="btn btn-outline heroButton my-3">Send Your RSVP</a>
+            </div>
+
+            <!-- If there are guests, show populated table -->
+            {% if guests %}
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th scope="col">Name</th>
+                      <th scope="col">Email</th>
+                      <th scope="col">Attending</th>
+                      <th scope="col">Number of Guests</th>
+                      <th scope="col">RSVP Date</th>
+                      <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {% for guest in guests %}
+                      <tr>
+                        <td class="cardText">{{ guest.first_name }} {{ guest.last_name }}</td>
+                        <td class="cardText">{{ guest.email }}</td>
+                        <td class="cardText">
+                          {% if guest.is_attending %}<span class="detailsText">Yes</span>{% else %} No {% endif %}
+                        </td>
+                        <td class="cardText">{{ guest.number_of_guests }}</td>
+                        <td class="cardText">{{ guest.created_at|date:"M d, Y, g:i: A" }}</td>
+                        <td class="text-end">
+                          <a href="{% url 'guest_update' guest.pk %}" class="btn btn-sm btn-outline heroButton me-2">Edit</a>
+                          <a href="{% url 'guest_delete' guest.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            {% else %}
+              <p>There are no RSVPs yet. Be the first to respond! 💌</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

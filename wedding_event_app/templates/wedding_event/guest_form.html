@@ -1,0 +1,100 @@
+{% extends "./base.html" %}
+{% load static %}
+
+{% block head %}
+<title>
+  {% if form_mode == "update" %}
+    Christian &amp; Olivia &#10084; Edit RSVP
+  {% else %}
+    Christian &amp; Olivia &#10084; RSVP
+  {% endif %}
+</title>
+{% endblock %}
+
+{% block content %}
+<!-- RSVP Form Hero Section -->
+<section class="storyHero text-center mb-5">
+  <div class="heroWrapper">
+    <!-- Hero Image -->
+    <img class="ourStoryImage" src="{% static 'wedding_event/img/rsvp.jpg' %}" alt="Christian &amp; Olivia's Proposal Shot">
+
+    <!-- Hero Text Overlay -->
+    <div class="heroStoryContent text-center">
+      <p class="heroTagline text-uppercase">
+        {% if form_mode == "update" %}
+          Edit RSVP
+        {% else %}
+          RSVP
+        {% endif %}
+      </p>
+      <h1 class="mb-3">
+        {% if form_mode == "update" %}
+          Update your RSVP
+        {% else %}
+          We'd Love to Hear From You!
+        {% endif %}
+      </h1>
+      <p class="heroSubText">
+        {% if form_mode == "update" %}
+          Make changes to your responses below.
+        {% else %}
+          Please let us know if you'll be joining us and how many guests are attending.
+        {% endif %}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP Form Card -->
+<section class="storySection mb-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7">
+        <div class="card cardElegant h-100">
+          <div class="cardBody">
+
+            <!-- Greeting showing "username" passed from view -->
+            <p class="text-muted mb-4" style="font-size: 1.1rem;"> Hello, {{ username }} 💌</p>
+
+            <!-- Section Label & Heading -->
+            <p class="cardLabel text-uppercase mb-3">
+              {% if form_mode == "update" %}
+                RSVP Details
+              {% else %}
+                Send Your RSVP
+              {% endif %}
+            </p>
+            <h2 class="cardTitle mb-3">
+              {% if form_mode == "update" %}
+                Edit Your RSVP
+              {% else %}
+                Share Your Details
+              {% endif %}
+            </h2>
+
+            <!-- RSVP Form -->
+            <form method="post" class="rsvpForm">
+              {% csrf_token %}
+              <!-- Styled via widgets in forms.py -->
+              {{ form.as_p }}
+
+              <!-- Submit & Back Button -->
+              <button type="submit" class="btn btn-outline heroButton mt-2">
+                {% if form_mode == "update" %}
+                  Save Changes
+                {% else %}
+                  Submit RSVP
+                {% endif %}
+              </button>
+              
+              <a href="{% url 'guest_list' %}" class="btn sectionLink text-decoration-none ms-2">Back to Guest List</a>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+{% endblock %}

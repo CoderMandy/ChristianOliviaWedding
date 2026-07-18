@@ -1,0 +1,63 @@
+{% extends "./base.html" %}
+{% load static %}
+
+{% block head %}
+<title>Christian &amp; Olivia &#10084; Our Story</title>
+{% endblock %}
+
+{% block content %}
+<!-- Our Story Hero Section -->
+<section class="storyHero text-center mb-5">
+  <div class="heroWrapper">
+    <!-- Hero Image -->
+    <img class="ourStoryImage" src="{% static 'wedding_event/img/ourstory.jpg' %}" alt="Christian &amp; Olivia's Travel Shot">
+
+    <!-- Hero Text Overlay -->
+    <div class="heroStoryContent text-center">
+      <p class="heroTagline text-uppercase">Our Story</p>
+      <h1 class="mb-3">A Morning That Turned Into Forever</h1>
+      <p class="heroSubText">What started as a simple coffee on a crisp April morning slowly turned into<br>hundreds of shared sunsets, long walks, and inside jokes — and now, a &#8220;yes&#8221; to forever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Story Section -->
+{% for section in story_sections %}
+<section class="storySection mb-5">
+  <div class="container">
+    <div class="card cardElegant storyCard h-100">
+      <div class="row align-items-center g-0">
+
+        <!-- Image -->
+        <div class="col-md-6">
+          <img src="{% static 'wedding_event/img/' %}{{ section.image }}" alt="{{ section.alt }}" class="img-fluid rounded-3" onerror="this.style.display='none'">
+        </div>
+
+        <!-- Text -->
+        <div class="col-md-6">
+          <div class="cardBody">
+            <p class="cardLabel text-uppercase mb-2">{{ section.label }}</p>
+            <h2 class="cardTitle mb-3">{{ section.heading }}</h2>
+            <p class="cardText mb-2">{{ section.text_1 }}</p>
+            <p class="cardText mb-0">{{ section.text_2 }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<!-- Quote Section -->
+<section class="quoteSection py-5">
+  <div class="mx-auto px-3 d-flex flex-column align-items-center text-center">
+    <h2 class="mb-3">Looking Forward to Forever</h2>
+    <p class="quoteText mb-4">&#10077;We feel incredibly grateful to celebrate this next chapter with the people who have cheered us on, laughed with us, and supported us along the way&#10078;</p>
+  </div>
+
+  <div class="d-flex justify-content-center gap-3">
+    <a href="{% url 'details' %}" class="btn btn-outline-light heroButton">Wedding Details</a>
+    <a href="{% url 'contact' %}" class="btn text-decoration-none sectionLink">Contact Christian &amp; Olivia</a>
+  </div>
+</section>
+{% endblock %}

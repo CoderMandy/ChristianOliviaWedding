@@ -1,0 +1,89 @@
+{% extends "./base.html" %}
+{% load static %}
+
+{% block head %}
+<title>Christian &amp; Olivia &#10084; Get In Touch</title>
+{% endblock %}
+
+{% block content %}
+<!-- Contact Page Hero Section -->
+<section class="storyHero text-center mb-5">
+  <div class="heroWrapper">
+    <!-- Hero Image -->
+    <img class="ourStoryImage" src="{% static 'wedding_event/img/hero_contact.jpg' %}" alt="Christian &amp; Olivia's having fun in a park">
+
+    <!-- Hero Text Overlay -->
+    <div class="heroStoryContent text-center">
+      <p class="heroTagline text-uppercase">Get In Touch</p>
+      <h1 class="mb-3">We'd Love to Hear From You</h1>
+      <p class="heroSubText">Have a question about our day?<br>Send us a message below &mdash; we'd love to hear from you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="storySection mb-5">
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Contact Info -->
+      <div class="col-md-5">
+        <div class="card cardElegant h-100">
+          <div class="cardBody">
+            <p class="cardLabel text-uppercase mb-3">Contact Info</p>
+            <img class="img-fluid rounded-3" src="{% static 'wedding_event/img/contact_us.jpg' %}" alt="Christian &amp; Olivia smiling.">
+            <h2 class="cardTitle mb-3">Christian &amp; Olivia</h2>
+            <p class="cardText mb-2">Whether you're curious about the schedule, accommodations, or other details — feel free to reach out.</p>
+            <p class="cardText mb-1">
+              <span class="detailsText py-3">Email&colon;</span>
+              <span class="contactPage cardLink justify-content-center text-lowercase d-flex">hello@christianwedsolivia.com</span>
+            </p>
+            <p class="cardText mb-0">We'll do our best to get back to you soon.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-md-7">
+        <div class="card cardElegant h-100">
+          <div class="cardBody">
+            <p class="cardLabel text-uppercase mb-3">Send a Message</p>
+            <h2 class="cardTitle mb-3">Say Hello</h2>
+
+            <!-- Form Structure -->
+            <div>
+              <div class="mb-3">
+                <label class="formLabel">Name</label>
+                <input type="text" class="formInput" placeholder="Your Name">
+              </div>
+
+              <div class="mb-3">
+                <label class="formLabel">Email</label>
+                <input type="email" class="formInput" placeholder="name@example.com">
+              </div>
+
+              <div class="mb-3">
+                <label class="formLabel">Subject (optional)</label>
+                <input type="text" class="formInput" placeholder="Subject">
+              </div>
+
+              <div class="mb-3">
+                <label class="formLabel">Message</label>
+                <textarea rows="4" class="formInput" placeholder="Write your message here..."></textarea>
+              </div>
+
+              <a href="#" class="btn btn-outline heroButton">Send Message</a>
+            </div>
+          
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Back Home -->
+<section class="storySection text-center">
+  <a href="{% url 'home' %}" class="btn sectionLink text-decoration-none">Back to Home</a>
+</section>
+{% endblock %}
